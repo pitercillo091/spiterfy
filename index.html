@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17131c">
+  <meta name="description" content="Explora el catálogo musical de Spiterfy y reúne tus canciones favoritas en playlists.">
+  <link rel="stylesheet" href="styles.css">
+  <title>Spiterfy · versión 0.1</title>
+</head>
+<body data-public-demo>
+  <a class="skip-link" href="#content">Saltar al contenido</a>
+  <aside class="sidebar" aria-label="Biblioteca y navegación">
+    <a class="brand" href="#home">
+      <span class="brand-portrait"><img src="media/brand/spiterfy-0.1.png" alt="Spiterfy" width="2469" height="1012"></span>
+      <span><span class="brand-wordmark">Spiterfy<span class="brand-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><small>Versión 0.1</small></span>
+    </a>
+    <nav id="desktop-nav" aria-label="Principal"></nav>
+    <div class="sidebar-library">
+      <div class="sidebar-heading"><span>Tu biblioteca</span><button class="icon-btn" type="button" data-action="create" aria-label="Crear playlist" title="Crear playlist" data-icon="plus"></button></div>
+      <div id="sidebar-lists"></div>
+    </div>
+    <a href="#credits" class="credits-link">Créditos y licencias</a>
+  </aside>
+  <header class="topbar">
+    <a class="brand mobile-brand" href="#home">
+      <span class="brand-portrait"><img src="media/brand/spiterfy-0.1.png" alt="Spiterfy" width="2469" height="1012"></span>
+      <span><span class="brand-wordmark">Spiterfy<span class="brand-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><small>Versión 0.1</small></span>
+    </a>
+    <form class="search" role="search">
+      <span data-icon="search" aria-hidden="true"></span>
+      <input id="search" type="search" aria-label="Buscar canciones, artistas o álbumes" placeholder="Busca canciones, artistas, álbumes" autocomplete="off">
+    </form>
+    <div class="account-actions" id="account-actions"></div>
+  </header>
+  <div id="cloud-status" class="cloud-status" hidden></div>
+  <main id="content" tabindex="-1"><p class="empty">Cargando catálogo…</p></main>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Principal"></nav>
+  <footer class="player" aria-label="Reproductor">
+    <div class="player-track" id="player-track"></div>
+    <div class="player-center">
+      <div class="transport">
+        <button class="icon-btn repeat-button" type="button" data-action="repeat" aria-label="Repetición · Desactivada" aria-haspopup="dialog" title="Repetición · Desactivada"><span data-icon="repeat"></span><span class="repeat-label">Desactivada</span></button>
+        <button class="icon-btn" type="button" data-action="previous" aria-label="Pista anterior" title="Pista anterior" data-icon="previous" disabled></button>
+        <button class="play-button" type="button" data-action="toggle" aria-label="Reproducir" title="Reproducir" data-icon="play" disabled></button>
+        <button class="icon-btn" type="button" data-action="next" aria-label="Pista siguiente" title="Pista siguiente" data-icon="next" disabled></button>
+      </div>
+      <div class="seek"><span id="player-time">0:00</span><input id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Posición de reproducción" disabled><span id="player-duration">0:00</span></div>
+    </div>
+    <div class="player-tools">
+      <button class="icon-btn" type="button" data-action="queue" aria-label="Cola de reproducción" title="Cola de reproducción" data-icon="queue"></button>
+      <button class="icon-btn volume-icon" type="button" data-action="mute" aria-label="Silenciar" title="Silenciar" data-icon="volume"></button>
+      <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volumen">
+    </div>
+  </footer>
+  <audio id="audio" preload="metadata"></audio>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <dialog id="queue-modal" aria-labelledby="queue-title"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
